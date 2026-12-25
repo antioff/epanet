@@ -1,0 +1,19 @@
+Install into the usual directories and give the library a soname with a number.
+Upstream installs everything into the prefix root and has no soname version.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -96,8 +96,9 @@
+ 
+ target_include_directories(epanet2 PUBLIC ${PROJECT_SOURCE_DIR}/include)
+ 
+-install(TARGETS epanet2 DESTINATION .)
+-install(TARGETS runepanet DESTINATION .)
+-install(FILES ./include/epanet2.h DESTINATION .)
+-install(FILES ./include/epanet2_2.h DESTINATION .)
+-install(FILES ./include/epanet2_enums.h DESTINATION .)
++include(GNUInstallDirs)
++set_target_properties(epanet2 PROPERTIES VERSION ${ALT_LIB_VERSION} SOVERSION 2)
++target_link_libraries(epanet2 PRIVATE m)
++install(TARGETS epanet2 LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
++install(TARGETS runepanet RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
++install(FILES include/epanet2.h include/epanet2_2.h include/epanet2_enums.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

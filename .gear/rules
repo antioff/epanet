@@ -1,0 +1,6 @@
+# Правила gear для epanet (AltLinux): дерево upstream
+# (github.com/OpenWaterAnalytics/EPANET) по тегу v<версия>.
+# Наши файлы (.gear, README-AFALINA.md, update-sources.sh) в архив не входят.
+spec: .gear/epanet.spec
+tar: v@version@:. name=@name@-@version@
+copy: .gear/*.patch
